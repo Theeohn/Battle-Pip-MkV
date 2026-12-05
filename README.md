@@ -40,9 +40,13 @@ from you! Play against an Easy or Hard CPU.
 - Claude threw most of this together, I'm no programmer but I edited a lot by
   hand.
 
-### License(s)
+### License
 
-This game is licensed under the MIT License. See
-[MIT](https://opensource.org/license/mit/) for more information.
+Copyright (C) 2026 Theeohn Megistus
 
-`SPDX-License-Identifier: MIT`
+This game is free software, licensed under the GNU Affero General Public
+License, version 3 or (at your option) any later version. It comes with no
+warranty. See the [LICENSE](LICENSE) file or
+[GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html) for the full terms.
+
+`SPDX-License-Identifier: AGPL-3.0-or-later`
