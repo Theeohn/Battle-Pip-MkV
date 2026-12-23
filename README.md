@@ -27,7 +27,8 @@ from you! Play against an Easy or Hard CPU.
 | Right wheel (rotate)   | Title: switches Easy / Hard CPU. Game: moves the selector left / right. |
 | Right wheel (press)    | Places the ship.                                                        |
 | Top-right torch button | Cycles screen brightness.                                               |
-| Power button / dial    | Leaves the game.                                                        |
+| Power button           | Restarts the Pip-Boy.                                                   |
+| Mode dial              | Leaves the game.                                                        |
 
 ### Notes
 
@@ -44,9 +45,6 @@ from you! Play against an Easy or Hard CPU.
 
 Copyright (C) 2026 Theeohn Megistus
 
-This game is free software, licensed under the GNU Affero General Public
-License, version 3 or (at your option) any later version. It comes with no
-warranty. See the [LICENSE](LICENSE) file or
-[GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html) for the full terms.
+This game is licensed under the MIT License. See the [LICENSE](LICENSE) file.
 
-`SPDX-License-Identifier: AGPL-3.0-or-later`
+`SPDX-License-Identifier: MIT`

@@ -1,7 +1,7 @@
 // =============================================================================
 //  Name: Battle-Pip
 //  Author: Theeohn Megistus
-//  License: AGPL-3.0-or-later
+//  License: MIT
 //  Repository: https://github.com/Theeohn/Battle-Pip-3000a
 //  Pip-Boy 3000 Mk V port of the Battle-Pip 3000a holotape.
 // =============================================================================
@@ -849,12 +849,12 @@
   }
 
   // ---------------------------------------------------------------------
-  // main tick: every 50ms. Unhooks on the power button or sleep, times the
-  // left wheel hold, runs the timed sequences, and shows the screen.
+  // main tick: every 50ms. Unhooks if the Pip-Boy goes to sleep, times the left
+  // wheel hold, runs the timed sequences, and shows the screen.
   // ---------------------------------------------------------------------
   function onTick() {
     'ram';
-    if (Pip.sleeping || (global.BTN_POWER && BTN_POWER.read())) return unhook();
+    if (Pip.sleeping) return unhook();
     if (pressT) {
       // short press rotates (on release), a 0.5s hold places
       if (!(global.KNOB1_BTN && KNOB1_BTN.read())) {
@@ -891,11 +891,15 @@
     G.flip();
   }
 
-  // Unhooks the game. Called by the OS when the mode dial is turned, and by
-  // the tick when the power button is pressed or the Pip-Boy goes to sleep
-  // (the Mk V OS doesn't unhook games when the screen goes off). Safe to run
-  // more than once.
+  // The power button watch (see onPower)
+  let powerWatch;
+
+  // Unhooks the game. Called by the OS when the mode dial is turned, by
+  // onPower() just before the power button restarts the Pip-Boy, and by the
+  // screen timer if the Pip-Boy goes to sleep. Safe to run more than once.
   function unhook() {
+    if (powerWatch) clearWatch(powerWatch);
+    powerWatch = undefined;
     if (tick) clearInterval(tick);
     tick = undefined;
     Pip.removeListener('knob1', onKnob1);
@@ -916,6 +920,19 @@
     g.clear();
   }
   Pip.remove = unhook;
+
+  // One press of the power button restarts the Pip-Boy, the same as the
+  // official apps. The game is unhooked first so the settings it changed
+  // (sleep timeout, brightness) are put back before the restart.
+  function onPower() {
+    unhook();
+    E.reboot();
+  }
+  powerWatch = setWatch(onPower, BTN_POWER, {
+    debounce: 50,
+    edge: 'rising',
+    repeat: true,
+  });
 
   // ---------------------------------------------------------------------
   // boot
